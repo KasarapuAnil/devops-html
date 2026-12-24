@@ -4,217 +4,687 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevOps CI/CD Dashboard</title>
+    <title>DevOps CI/CD Platform</title>
 
     <style>
         * {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            box-sizing: border-box
         }
 
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
-            background: linear-gradient(135deg, #0f172a, #1e293b, #020617);
-            color: #f8fafc;
+            background: radial-gradient(ellipse at top, #142b46, #07111f 65%);
+            color: #e8f1ff;
             min-height: 100vh;
-            padding: 40px 20px;
+            padding: 30px 18px
         }
 
         .container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .status {
-            display: inline-block;
-            background: #14532d;
-            color: #86efac;
-            padding: 8px 18px;
-            border-radius: 30px;
-            font-size: 14px;
-            font-weight: bold;
+            max-width: 1200px;
+            margin: auto
         }
 
         .hero {
             text-align: center;
-            padding: 60px 20px;
+            padding: 40px 12px
+        }
+
+        .eyebrow {
+            color: #42d9ff;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: bold
         }
 
         h1 {
-            font-size: clamp(32px, 6vw, 64px);
-            margin: 20px 0;
-            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            font-size: clamp(32px, 5vw, 58px);
+            margin: 14px 0;
+            background: linear-gradient(90deg, #38bdf8, #a5b4fc, #c084fc);
             -webkit-background-clip: text;
             background-clip: text;
-            color: transparent;
+            color: transparent
         }
 
         .subtitle {
             color: #cbd5e1;
-            font-size: 19px;
-            line-height: 1.6;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 850px;
+            margin: auto
+        }
+
+        .status {
+            display: inline-flex;
+            gap: 9px;
+            align-items: center;
+            margin-top: 18px;
+            padding: 8px 16px;
+            border: 1px solid #286c5b;
+            border-radius: 30px;
+            background: #0d2a2a;
+            color: #8ff0c4;
+            font-size: 12px;
+            font-weight: bold
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #45e0a0;
+            animation: pulse 1.5s infinite
+        }
+
+        @keyframes pulse {
+            70% {
+                box-shadow: 0 0 0 9px #45e0a000
+            }
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 30px 0 15px;
+            font-size: 19px
+        }
+
+        .section-title:after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #29425f
+        }
+
+        .panel {
+            background: #0b1929;
+            border: 1px solid #29425f;
+            border-radius: 20px;
+            padding: 22px
+        }
+
+        .pipeline {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 22px
+        }
+
+        .stage {
+            position: relative;
+            min-height: 150px;
+            padding: 16px 10px;
+            border: 1px solid #34516f;
+            border-radius: 15px;
+            background: linear-gradient(155deg, #1a304a, #0d1a2b);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: .3s
+        }
+
+        .stage:hover {
+            transform: translateY(-6px);
+            border-color: #42d9ff;
+            box-shadow: 0 12px 28px #0005
+        }
+
+        .stage:not(:last-child):after {
+            content: "";
+            position: absolute;
+            right: -23px;
+            top: 50%;
+            width: 23px;
+            border-top: 2px solid #3c6688
+        }
+
+        .stage:not(:last-child):before {
+            content: "";
+            position: absolute;
+            right: -24px;
+            top: calc(50% - 5px);
+            border: 5px solid transparent;
+            border-left-color: #42d9ff;
+            animation: moveArrow 1.2s infinite
+        }
+
+        @keyframes moveArrow {
+
+            0%,
+            100% {
+                opacity: .3;
+                transform: translateX(-3px)
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateX(2px)
+            }
+        }
+
+        .symbol {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: #183653;
+            border: 1px solid #315678;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            margin-bottom: 10px;
+            color: #42d9ff
+        }
+
+        .stage h3 {
+            font-size: 14px;
+            margin-bottom: 5px
+        }
+
+        .stage p {
+            font-size: 11px;
+            color: #9eb1c9;
+            line-height: 1.5
+        }
+
+        .tag {
+            font-size: 9px;
+            color: #42d9ff;
+            font-weight: bold;
+            margin-top: 9px;
+            letter-spacing: 1px
+        }
+
+        .caption {
+            text-align: center;
+            color: #9eb1c9;
+            font-size: 12px;
+            margin-top: 15px;
+            line-height: 1.6
         }
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-            margin: 30px 0;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px
         }
 
         .card {
-            background: rgba(30, 41, 59, 0.85);
-            border: 1px solid #334155;
-            border-radius: 18px;
-            padding: 25px;
-            text-align: center;
-            transition: transform 0.3s, border-color 0.3s;
+            background: linear-gradient(145deg, #14263c, #101e31);
+            border: 1px solid #29425f;
+            border-radius: 15px;
+            padding: 19px;
+            transition: .3s
         }
 
         .card:hover {
-            transform: translateY(-6px);
-            border-color: #38bdf8;
+            transform: translateY(-4px);
+            border-color: #47759b
         }
 
-        .card h2 {
-            color: #38bdf8;
-            margin-bottom: 12px;
-            font-size: 24px;
+        .card h3 {
+            font-size: 15px;
+            margin-bottom: 9px;
+            color: #dcecff
         }
 
         .card p {
-            color: #cbd5e1;
-            font-size: 15px;
+            font-size: 12px;
+            color: #9eb1c9;
+            line-height: 1.7
         }
 
-        .pipeline {
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 18px;
-            padding: 30px;
-            text-align: center;
-            margin-top: 35px;
-        }
-
-        .pipeline h2 {
-            color: #a5b4fc;
-            margin-bottom: 20px;
-        }
-
-        .flow {
+        .chips {
             display: flex;
-            justify-content: center;
-            align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 7px;
+            margin-top: 13px
         }
 
-        .stage {
-            background: #1e293b;
-            border: 1px solid #475569;
-            border-radius: 10px;
-            padding: 12px 18px;
-            font-weight: bold;
+        .chip {
+            font-size: 10px;
+            padding: 5px 8px;
+            border: 1px solid #34516f;
+            border-radius: 7px;
+            color: #c8d9eb
         }
 
-        .arrow {
-            color: #38bdf8;
+        .number {
+            display: inline-grid;
+            place-items: center;
+            width: 23px;
+            height: 23px;
+            border-radius: 50%;
+            background: #183b56;
+            color: #42d9ff;
+            margin-right: 7px
+        }
+
+        .infra {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 15px
+        }
+
+        .steps {
+            display: grid;
+            gap: 10px;
+            margin-top: 13px
+        }
+
+        .step {
+            font-size: 12px;
+            color: #d8e7f8;
+            line-height: 1.5
+        }
+
+        .network {
+            border: 1px dashed #456482;
+            border-radius: 17px;
+            padding: 20px;
+            background: #0b1929
+        }
+
+        .netrow {
+            display: grid;
+            grid-template-columns: 1fr 35px 1fr 35px 1fr;
+            gap: 8px;
+            align-items: center;
+            margin-top: 18px
+        }
+
+        .netbox {
+            padding: 15px 8px;
+            text-align: center;
+            border: 1px solid #29425f;
+            border-radius: 11px;
+            background: #14263c
+        }
+
+        .netbox strong {
+            display: block;
+            font-size: 12px
+        }
+
+        .netbox small {
+            color: #9eb1c9;
+            font-size: 10px
+        }
+
+        .netarrow {
+            color: #42d9ff;
+            text-align: center;
             font-size: 22px;
+            animation: moveArrow 1.2s infinite
+        }
+
+        .note {
+            margin-top: 15px;
+            padding: 13px;
+            border-left: 3px solid #ffbd69;
+            background: #2a241b;
+            border-radius: 7px;
+            color: #f5d8ad;
+            font-size: 12px;
+            line-height: 1.7
         }
 
         .version {
             text-align: center;
-            color: #94a3b8;
-            margin-top: 25px;
+            color: #9eb1c9;
+            font-size: 12px;
+            margin: 25px 0
         }
 
         footer {
             text-align: center;
-            border-top: 1px solid #334155;
-            margin-top: 40px;
+            border-top: 1px solid #29425f;
             padding-top: 20px;
-            color: #94a3b8;
+            margin-top: 35px;
+            color: #7890aa;
+            font-size: 11px
+        }
+
+        @media(max-width:900px) {
+            .pipeline {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .stage:nth-child(3):before,
+            .stage:nth-child(3):after {
+                display: none
+            }
+
+            .infra {
+                grid-template-columns: 1fr
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:580px) {
+            body {
+                padding: 18px 12px
+            }
+
+            .panel {
+                padding: 12px
+            }
+
+            .pipeline {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px
+            }
+
+            .stage {
+                min-height: 135px
+            }
+
+            .stage:before,
+            .stage:after {
+                display: none !important
+            }
+
+            .cards {
+                grid-template-columns: 1fr
+            }
+
+            .netrow {
+                grid-template-columns: 1fr
+            }
+
+            .netarrow {
+                transform: rotate(90deg)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important
+            }
         }
     </style>
 </head>
 
 <body>
-
     <div class="container">
 
-        <section class="hero">
-            <span class="status">● Deployment Successful</span>
-
+        <header class="hero">
+            <div class="eyebrow">END-TO-END AUTOMATED CLOUD DELIVERY</div>
             <h1>DevOps CI/CD Platform</h1>
-
             <p class="subtitle">
-                Automated Cloud Deployment using
-                GitHub, Jenkins, Docker and AWS.
+                Automated application delivery using GitHub, Jenkins, Docker and AWS.
+                Every Git push triggers a pipeline that builds, publishes and deploys
+                a versioned application through AWS infrastructure.
+            </p>
+            <div class="status"><span class="dot"></span> CI/CD Pipeline · Rolling Deployment</div>
+        </header>
+
+        <div class="section-title">01 · Complete Deployment Architecture</div>
+
+        <section class="panel">
+            <div class="pipeline">
+
+                <article class="stage">
+                    <div class="symbol">⌘</div>
+                    <h3>GitHub</h3>
+                    <p>Developer commits and pushes updated source code</p>
+                    <span class="tag">GIT PUSH + WEBHOOK</span>
+                </article>
+
+                <article class="stage">
+                    <div class="symbol">⚙</div>
+                    <h3>Jenkins</h3>
+                    <p>Webhook triggers checkout, validation and deployment</p>
+                    <span class="tag">CI/CD PIPELINE</span>
+                </article>
+
+                <article class="stage">
+                    <div class="symbol">▣</div>
+                    <h3>Docker</h3>
+                    <p>Builds application image and tags it with BUILD_NUMBER</p>
+                    <span class="tag">BUILD + TAG</span>
+                </article>
+
+                <article class="stage">
+                    <div class="symbol">◈</div>
+                    <h3>Amazon ECR</h3>
+                    <p>Stores private, versioned Docker images</p>
+                    <span class="tag">IMAGE PUSH</span>
+                </article>
+
+                <article class="stage">
+                    <div class="symbol">▤</div>
+                    <h3>EC2 + ASG</h3>
+                    <p>New instances pull the selected image and run containers</p>
+                    <span class="tag">ROLLING REFRESH</span>
+                </article>
+
+                <article class="stage">
+                    <div class="symbol">⇄</div>
+                    <h3>ALB</h3>
+                    <p>Routes application requests to healthy targets</p>
+                    <span class="tag">LIVE TRAFFIC</span>
+                </article>
+
+            </div>
+            <p class="caption">
+                GitHub → Jenkins → Docker → ECR → EC2 + Auto Scaling Group → Application Load Balancer
             </p>
         </section>
 
+        <div class="section-title">02 · What Happens After Every Git Push</div>
+
         <section class="cards">
 
-            <div class="card">
-                <h2>GitHub</h2>
-                <p>Source Code Management</p>
-            </div>
+            <article class="card">
+                <h3><span class="number">1</span>GitHub → Jenkins</h3>
+                <p>
+                    Developer pushes code to the main branch. GitHub webhook
+                    triggers the auto-deploy-dec24 Jenkins job. Jenkins checks
+                    out the repository and validates the source code.
+                </p>
+                <div class="chips"><span class="chip">Webhook</span><span class="chip">Checkout</span><span
+                        class="chip">Validation</span></div>
+            </article>
 
-            <div class="card">
-                <h2>Jenkins</h2>
-                <p>CI/CD Automation</p>
-            </div>
+            <article class="card">
+                <h3><span class="number">2</span>Docker → ECR</h3>
+                <p>
+                    Jenkins builds the Dockerfile, tags the image using the
+                    Jenkins build number, authenticates to Amazon ECR and pushes
+                    the image to the devops-html repository.
+                </p>
+                <div class="chips"><span class="chip">Docker Build</span><span class="chip">Image Tag</span><span
+                        class="chip">ECR Push</span></div>
+            </article>
 
-            <div class="card">
-                <h2>Docker</h2>
-                <p>Containerized Application</p>
-            </div>
+            <article class="card">
+                <h3><span class="number">3</span>Launch Template Update</h3>
+                <p>
+                    Jenkins creates a new Launch Template version. User Data
+                    contains the exact ECR image tag for that build. Jenkins
+                    updates the Auto Scaling Group to use this version.
+                </p>
+                <div class="chips"><span class="chip">New Version</span><span class="chip">Image Tag</span></div>
+            </article>
 
-            <div class="card">
-                <h2>AWS ECR</h2>
-                <p>Docker Image Registry</p>
-            </div>
+            <article class="card">
+                <h3><span class="number">4</span>ASG Instance Refresh</h3>
+                <p>
+                    Jenkins starts a rolling Instance Refresh. Auto Scaling
+                    replaces old EC2 instances using the updated Launch Template
+                    while maintaining the configured minimum healthy percentage.
+                </p>
+                <div class="chips"><span class="chip">Rolling Strategy</span><span class="chip">100% Minimum
+                        Healthy</span></div>
+            </article>
 
-            <div class="card">
-                <h2>EC2 + ASG</h2>
-                <p>Application Infrastructure</p>
-            </div>
+            <article class="card">
+                <h3><span class="number">5</span>EC2 Pulls and Runs Image</h3>
+                <p>
+                    On boot, EC2 User Data installs and starts Docker,
+                    authenticates to ECR using the EC2 instance role, pulls
+                    the selected image tag and runs the container on port 80.
+                </p>
+                <div class="chips"><span class="chip">ECR Pull</span><span class="chip">Docker Run</span></div>
+            </article>
 
-            <div class="card">
-                <h2>ALB</h2>
-                <p>Application Load Balancing</p>
-            </div>
+            <article class="card">
+                <h3><span class="number">6</span>Target Group → ALB</h3>
+                <p>
+                    Target Group health checks verify the new application
+                    instance. The ALB forwards requests to healthy registered
+                    targets and provides the public application entry point.
+                </p>
+                <div class="chips"><span class="chip">Health Check</span><span class="chip">Traffic Routing</span></div>
+            </article>
 
         </section>
 
-        <section class="pipeline">
-            <h2>Deployment Architecture</h2>
+        <div class="section-title">03 · AWS Infrastructure We Configured</div>
 
-            <div class="flow">
-                <span class="stage">GitHub</span>
-                <span class="arrow">→</span>
-                <span class="stage">Jenkins</span>
-                <span class="arrow">→</span>
-                <span class="stage">Docker</span>
-                <span class="arrow">→</span>
-                <span class="stage">ECR</span>
-                <span class="arrow">→</span>
-                <span class="stage">EC2</span>
-                <span class="arrow">→</span>
-                <span class="stage">ALB</span>
+        <section class="infra">
+
+            <article class="card">
+                <h3>Network Foundation</h3>
+                <p>
+                    VPC and public subnets host the load balancer and application
+                    instances. Internet Gateway and route table provide internet
+                    routing for this lab setup.
+                </p>
+                <div class="chips">
+                    <span class="chip">VPC</span>
+                    <span class="chip">Public Subnets</span>
+                    <span class="chip">Internet Gateway</span>
+                    <span class="chip">Route Table</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Launch Template + Auto Scaling Group</h3>
+                <p>
+                    Launch Template defines how EC2 instances are created.
+                    ASG maintains desired capacity and performs rolling replacement.
+                </p>
+                <div class="steps">
+                    <div class="step"><span class="number">1</span>AMI and EC2 instance type</div>
+                    <div class="step"><span class="number">2</span>Application Security Group and IAM instance profile
+                    </div>
+                    <div class="step"><span class="number">3</span>User Data: Docker install → ECR login → Pull → Run
+                    </div>
+                    <div class="step"><span class="number">4</span>ASG uses the new Launch Template version</div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Application Load Balancer</h3>
+                <p>
+                    ALB is the public entry point. Its listener forwards requests
+                    to the Target Group. Target Group registers the application
+                    EC2 instances managed by the ASG.
+                </p>
+                <div class="chips">
+                    <span class="chip">ALB</span>
+                    <span class="chip">Listener :80</span>
+                    <span class="chip">Target Group :80</span>
+                    <span class="chip">Health Checks</span>
+                </div>
+            </article>
+
+        </section>
+
+        <div class="section-title">04 · Security Group Traffic Flow</div>
+
+        <section class="network">
+            <p style="font-size:13px;color:#cbd5e1">
+                Application traffic is controlled between the internet-facing load balancer and application instances.
+            </p>
+
+            <div class="netrow">
+                <div class="netbox">
+                    <strong>Internet / Users</strong>
+                    <small>HTTP / HTTPS request</small>
+                </div>
+                <div class="netarrow">→</div>
+                <div class="netbox">
+                    <strong>ALB Security Group</strong>
+                    <small>Allows inbound 80 / 443</small>
+                </div>
+                <div class="netarrow">→</div>
+                <div class="netbox">
+                    <strong>App EC2 Security Group</strong>
+                    <small>Port 80 from ALB Security Group</small>
+                </div>
             </div>
+
+            <div class="note">
+                <b>Security design:</b> Application EC2 security group accepts
+                application traffic from the ALB security group rather than
+                opening port 80 to everyone. Jenkins uses its own IAM role
+                for deployment. Application EC2 instances use a separate
+                instance profile with ECR read access.
+            </div>
+        </section>
+
+        <div class="section-title">05 · IAM Roles and Permissions</div>
+
+        <section class="cards">
+
+            <article class="card">
+                <h3>Jenkins EC2 Role</h3>
+                <p>
+                    <b>ecr-role-dec24</b><br>
+                    Used by Jenkins to push Docker images to ECR, create Launch
+                    Template versions, update the ASG, start Instance Refresh
+                    and pass the application role to EC2.
+                </p>
+                <div class="chips"><span class="chip">ECR Power User</span><span class="chip">Deployment Policy</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Application EC2 Role</h3>
+                <p>
+                    <b>ecr-read-only-roleto-template</b><br>
+                    Attached through the Launch Template instance profile.
+                    Allows new EC2 instances to authenticate to ECR and pull
+                    private Docker images.
+                </p>
+                <div class="chips"><span class="chip">ECR Read Only</span><span class="chip">Instance Profile</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Separate Push and Pull Identities</h3>
+                <p>
+                    Jenkins pushes the image to the registry. Application EC2
+                    instances pull that image during startup. These are separate
+                    identities following least-privilege access.
+                </p>
+                <div class="chips"><span class="chip">Jenkins = Push</span><span class="chip">EC2 = Pull</span></div>
+            </article>
+
         </section>
 
         <p class="version">
-            Application Version: 1.0.8
+            Application Version: 1.0.9 | Docker Image Tag: Jenkins BUILD_NUMBER | AWS Region: ap-south-1
         </p>
 
         <footer>
-            DevOps Cloud Infrastructure | Automated Deployment
+            DevOps Cloud Infrastructure |
+            GitHub → Jenkins → Docker → ECR → Launch Template → ASG → EC2 → Target Group → ALB
         </footer>
 
     </div>
-
 </body>
+
 </html>
